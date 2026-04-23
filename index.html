@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Bedwars Tiers</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .player-avatar { object-fit: cover; }
+        tr:nth-child(2) .player-avatar { object-fit: cover; object-position: center; transform: scale(1.25); overflow: hidden; }
+        :root {
+            --bg: #050507;
+            --card: #07070d;
+            --border: #111118;
+            --border2: #0d0d16;
+            --muted: #1e1e2e;
+            --text: #c8c8dc;
+            --sub: #3a3a52;
+        }
+
+        body {
+            background: var(--bg);
+            background-image:
+                radial-gradient(ellipse at 50% -10%, rgba(109,40,217,0.09) 0%, transparent 55%),
+                radial-gradient(ellipse at 90% 50%, rgba(56,189,248,0.03) 0%, transparent 40%);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            padding: 0 0 80px;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 62px;
+            background: rgba(5,5,7,0.82);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-size: 1em;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo span {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #6d28d9;
+            box-shadow: 0 0 8px rgba(109,40,217,0.8);
+            display: inline-block;
+        }
+
+        .nav-right { display: flex; align-items: center; gap: 10px; }
+
+        .discord-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #5865F2;
+            color: #fff;
+            font-size: 0.82em;
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.18s ease;
+            letter-spacing: 0.3px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .discord-btn:hover {
+            background: #4752c4;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 24px rgba(88,101,242,0.35);
+        }
+
+        .discord-btn svg { width: 16px; height: 16px; fill: #fff; flex-shrink: 0; }
+
+        /* ── HERO ── */
+        .hero {
+            text-align: center;
+            padding: 72px 24px 56px;
+            position: relative;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.68em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #6d28d9;
+            background: rgba(109,40,217,0.08);
+            border: 1px solid rgba(109,40,217,0.2);
+            padding: 5px 14px;
+            border-radius: 100px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 3.2em;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -2px;
+            line-height: 1.05;
+        }
+
+        h1 em {
+            font-style: normal;
+            background: linear-gradient(135deg, #a78bfa, #6d28d9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            margin-top: 12px;
+            color: #2e2e42;
+            font-size: 0.78em;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+        }
+
+        /* ── LAYOUT ── */
+        .container { max-width: 1500px; margin: 0 auto; padding: 0 28px; }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 14px;
+            align-items: start;
+            margin-bottom: 14px;
+        }
+
+        .side-panel { display: flex; flex-direction: column; gap: 14px; }
+
+        /* ── CARDS ── */
+        .card, .ranking-card, .stats-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .stats-card { overflow: visible; }
+
+        .card-header {
+            padding: 20px 32px;
+            border-bottom: 1px solid var(--border2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-header h2 {
+            font-size: 0.65em;
+            color: #2e2e44;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+        }
+
+        .card-header .count-badge {
+            font-size: 0.65em;
+            color: #44445a;
+            background: #0c0c18;
+            border: 1px solid var(--border);
+            padding: 3px 10px;
+            border-radius: 100px;
+            font-weight: 700;
+        }
+
+        /* ── TABLE ── */
+        table { width: 100%; border-collapse: collapse; }
+
+        table th {
+            padding: 10px 32px;
+            text-align: left;
+            color: #1c1c2c;
+            font-weight: 700;
+            font-size: 0.63em;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            background: #060610;
+        }
+
+        table td {
+            padding: 18px 32px;
+            border-bottom: 1px solid #0a0a12;
+            color: #666;
+            font-size: 0.92em;
+            vertical-align: middle;
+        }
+
+        table tbody tr:last-child td { border-bottom: none; }
+
+        table tbody tr { transition: background 0.15s ease; }
+
+        table tbody tr:hover td { background: rgba(109,40,217,0.035); }
+
+        /* ── PLAYER CELL ── */
+        .player-cell { display: flex; align-items: center; gap: 14px; }
+
+        .avatar-wrap {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .player-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: #0e0e1a;
+            border: 1px solid #181828;
+            object-fit: cover;
+            display: block;
+        }
+
+        .player-info h3 {
+            color: #c8c8dc;
+            font-size: 0.96em;
+            margin-bottom: 3px;
+            font-weight: 700;
+        }
+
+        .player-info p {
+            color: #222232;
+            font-size: 0.73em;
+        }
+
+        /* ── RANK ── */
+        .rank-num {
+            color: #1e1e30;
+            font-size: 0.82em;
+            font-weight: 800;
+            font-family: monospace;
+        }
+
+        .rank-top { color: #6d28d9; }
+        .rank-top2 { color: #8b5cf6; }
+        .rank-top3 { color: #a78bfa; }
+
+        /* ── TIER CHIPS ── */
+        .tier-multi {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .tier-chip {
+            font-size: 0.7em;
+            font-weight: 800;
+            font-family: monospace;
+            letter-spacing: 0.8px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid;
+            white-space: nowrap;
+        }
+
+        .chip-f  { color: #f87171; border-color: rgba(239,68,68,0.35);  background: rgba(239,68,68,0.06); }
+        .chip-d  { color: #c2662d; border-color: rgba(180,83,9,0.35);   background: rgba(180,83,9,0.06); }
+        .chip-c  { color: #4ade80; border-color: rgba(34,197,94,0.35);  background: rgba(34,197,94,0.06); }
+        .chip-b  { color: #a78bfa; border-color: rgba(109,40,217,0.35); background: rgba(109,40,217,0.06); }
+        .chip-a  { color: #fb923c; border-color: rgba(249,115,22,0.35); background: rgba(249,115,22,0.06); }
+        .chip-s  { color: #fde047; border-color: rgba(250,204,21,0.35); background: rgba(250,204,21,0.06); }
+
+        .tier-text {
+            color: #2a2a40;
+            font-size: 0.82em;
+            font-weight: 700;
+            font-family: monospace;
+        }
+
+        /* ── STATS ── */
+        .stats-card { padding: 22px 26px; }
+
+        .section-label {
+            font-size: 0.62em;
+            color: #26263a;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            margin-bottom: 14px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 0;
+            border-bottom: 1px solid #0a0a12;
+        }
+
+        .stat-row:last-child { border-bottom: none; }
+        .stat-label { font-size: 0.75em; color: #26263a; font-weight: 500; }
+        .stat-value { font-size: 0.75em; color: #3e3e58; font-weight: 700; font-family: monospace; }
+        .stat-value.highlight { color: #fde047; }
+
+        /* ── MODES ── */
+        .modes-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+
+        .mode-badge {
+            background: transparent;
+            border: 1px solid #111120;
+            padding: 8px 15px;
+            border-radius: 8px;
+            color: #24243a;
+            font-size: 0.73em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            user-select: none;
+            letter-spacing: 0.3px;
+        }
+
+        .mode-badge:hover { transform: translateY(-2px); }
+        .mode-lategame:hover  { border-color: rgba(217,119,6,0.35); color: #fbbf24; background: rgba(217,119,6,0.06); }
+        .mode-rawpvp:hover    { border-color: rgba(239,68,68,0.35); color: #f87171; background: rgba(239,68,68,0.06); }
+        .mode-1v1:hover       { border-color: rgba(34,197,94,0.35); color: #4ade80; background: rgba(34,197,94,0.06); }
+        .mode-ranked:hover    { border-color: rgba(250,204,21,0.35); color: #fde047; background: rgba(250,204,21,0.06); }
+        .mode-earlygame:hover { border-color: rgba(56,189,248,0.35); color: #7dd3fc; background: rgba(56,189,248,0.06); }
+
+        .mode-badge.active-lategame  { border-color: rgba(217,119,6,0.45); color: #fbbf24; background: rgba(217,119,6,0.08); }
+        .mode-badge.active-rawpvp    { border-color: rgba(239,68,68,0.45); color: #f87171; background: rgba(239,68,68,0.08); }
+        .mode-badge.active-1v1       { border-color: rgba(34,197,94,0.45); color: #4ade80; background: rgba(34,197,94,0.08); }
+        .mode-badge.active-ranked    { border-color: rgba(250,204,21,0.45); color: #fde047; background: rgba(250,204,21,0.08); }
+        .mode-badge.active-earlygame { border-color: rgba(56,189,248,0.45); color: #7dd3fc; background: rgba(56,189,248,0.08); }
+
+        /* ── RANKING CARD ── */
+        .ranking-card { padding: 28px 32px; }
+
+        .tiers-grid {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 6px;
+        }
+
+        .tier-badge {
+            background: transparent;
+            border: 1px solid #111120;
+            padding: 14px 6px;
+            border-radius: 9px;
+            text-align: center;
+            font-weight: 900;
+            color: #1c1c2e;
+            font-size: 0.78em;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: all 0.16s ease;
+            user-select: none;
+            font-family: monospace;
+        }
+
+        .tier-badge:hover { transform: translateY(-2px); }
+        .tier-f:hover { border-color: rgba(239,68,68,0.3); color: #f87171; background: rgba(239,68,68,0.05); }
+        .tier-d:hover { border-color: rgba(180,83,9,0.3); color: #c2662d; background: rgba(180,83,9,0.05); }
+        .tier-c:hover { border-color: rgba(34,197,94,0.3); color: #4ade80; background: rgba(34,197,94,0.05); }
+        .tier-b:hover { border-color: rgba(109,40,217,0.3); color: #a78bfa; background: rgba(109,40,217,0.05); }
+        .tier-a:hover { border-color: rgba(249,115,22,0.3); color: #fb923c; background: rgba(249,115,22,0.05); }
+        .tier-s:hover { border-color: rgba(250,204,21,0.3); color: #fde047; background: rgba(250,204,21,0.05); }
+
+        .tier-badge.active-f { border-color: rgba(239,68,68,0.45); color: #f87171; background: rgba(239,68,68,0.08); }
+        .tier-badge.active-d { border-color: rgba(180,83,9,0.45); color: #c2662d; background: rgba(180,83,9,0.08); }
+        .tier-badge.active-c { border-color: rgba(34,197,94,0.45); color: #4ade80; background: rgba(34,197,94,0.08); }
+        .tier-badge.active-b { border-color: rgba(109,40,217,0.45); color: #a78bfa; background: rgba(109,40,217,0.08); }
+        .tier-badge.active-a { border-color: rgba(249,115,22,0.45); color: #fb923c; background: rgba(249,115,22,0.08); }
+        .tier-badge.active-s { border-color: rgba(250,204,21,0.45); color: #fde047; background: rgba(250,204,21,0.08); }
+
+        /* ── POPUP ── */
+        .tier-popup {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            background: #09090f;
+            border: 1px solid #1a1a2e;
+            border-radius: 14px;
+            padding: 22px 26px;
+            max-width: 330px;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.03);
+            pointer-events: none;
+        }
+
+        .tier-popup.visible { display: block; }
+
+        .tier-popup .pop-tier {
+            font-size: 1.6em;
+            font-weight: 900;
+            margin-bottom: 4px;
+            font-family: monospace;
+            letter-spacing: -0.5px;
+        }
+
+        .tier-popup .pop-title {
+            font-size: 0.68em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            opacity: 0.6;
+        }
+
+        .tier-popup .pop-desc {
+            font-size: 0.82em;
+            color: #484860;
+            line-height: 1.7;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+        }
+        .overlay.visible { display: block; }
+
+        /* ── DIVIDER ── */
+        .section-divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 36px 0 18px;
+        }
+
+        .section-divider span {
+            font-size: 0.63em;
+            color: #1e1e30;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            white-space: nowrap;
+        }
+
+        .section-divider::before,
+        .section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .main-grid { grid-template-columns: 1fr; }
+            .tiers-grid { grid-template-columns: repeat(6, 1fr); }
+            h1 { font-size: 2.2em; }
+            nav { padding: 0 20px; }
+            .container { padding: 0 16px; }
+            table td, table th { padding: 14px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">
+            <span></span>
+            Bedwars Tiers
+        </div>
+        <div class="nav-right">
+            <a class="discord-btn" href="https://discord.gg/ZGSpmvyaZg" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.033.053a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                </svg>
+                Discord
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-eyebrow">Community Rankings</div>
+        <h1>Bedwars <em>Tiers</em></h1>
+        <p class="hero-sub">Roblox · Community Ranked · Season Active</p>
+    </div>
+
+    <div class="container">
+        <div class="main-grid">
+
+            <!-- LEADERBOARD -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Top Players</h2>
+                    <span class="count-badge">10 ranked</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:4%;">#</th>
+                            <th style="width:28%;">Player</th>
+                            <th>Tiers</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <!-- #1 Zynthire -->
+                        <tr>
+                            <td class="rank-num rank-top">1</td>
+                            <td>
+                                <div class="player-cell">
+                                    <img class="player-avatar" src="https://i.postimg.cc/668KcVSt/IMG-5325.jpg" alt="Zynthire">
+                                    <div class="player-info">
+                                        <h3>Zynthire</h3>
+                                        <p>Combat Grandmaster</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tier-multi">
+                                    <span class="tier-chip chip-s">LG: S+</span>
+                                    <span class="tier-chip chip-s">PVP: S+</span>
+                                    <span class="tier-chip chip-a">EG: A+</span>
+                                    <span class="tier-chip chip-s">RLG: A</span>
+                                    <span class="tier-chip chip-a">1v1: A</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- #2 Mafia -->
+                        <tr>
+                            <td class="rank-num rank-top">2</td>
+                            <td>
+                                <div class="player-cell">
+                                    <img class="player-avatar" src="https://i.postimg.cc/9QkXCxsx/hqdefault.jpg" alt="Mafia">
+                                    <div class="player-info">
+                                        <h3>Mafia</h3>
+                                        <p>Combat Grandmaster</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tier-multi">
+                                    <span class="tier-chip chip-s">PVP: S</span>
+                                    <span class="tier-chip chip-s">LG: S-</span>
+                                    <span class="tier-chip chip-s">RLG: S-</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- #3 Yang -->
+                        <tr>
+                            <td class="rank-num rank-top">3</td>
+                            <td>
+                                <div class="player-cell">
+                                    <img class="player-avatar" src="https://i.postimg.cc/d1Hq14fs/IMG-1062.jpg" alt="Yang">
+                                    <div class="player-info">
+                                        <h3>Yang</h3>
+                                        <p>Combat Master</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tier-multi">
+                                    <span class="tier-chip chip-s">PVP: S+</span>
+                                    <span class="tier-chip chip-a">EG: A+</span>
+                                    <span class="tier-chip chip-a">RLG: A</span>
+                                    <span class="tier-chip chip-a">LG: A-</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- #4 Solo -->
+                        <tr>
+                            <td class="rank-num rank-top2">4</td>
+                            <td>
+                                <div class="player-cell">
+                                    <div class="player-avatar"></div>
+                                    <div class="player-info">
+                                        <h3>Solo</h3>
+                                        <p>Combat Master</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tier-multi">
+                                    <span class="tier-chip chip-s">PVP: S</span>
+                                    <span class="tier-chip chip-a">EG: A+</span>
+                                    <span class="tier-chip chip-a">RLG: A-</span>
+                                    <span class="tier-chip chip-a">LG: A-</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- #5 Nezur -->
+                        <tr>
+                            <td class="rank-num rank-top2">5</td>
+                            <td>
+                                <div class="player-cell">
+                                    <div class="player-avatar"></div>
+                                    <div class="player-info">
+                                        <h3>Nezur</h3>
+                                        <p>Combat Master</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tier-multi">
+                                    <span class="tier-chip chip-s">PVP: S+</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- #6 Shogun -->
+                        <tr>
+                            <td class="rank-num rank-top3">6</td>
+                            <td>
+                                <div class="player-cell">
+                                    <div class="player-avatar"></div>
+                                    <div class="player-info">
+                                        <h3>Shogun</h3>
+                                        <p>Combat Ace</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tier-multi">
+                                    <span class="tier-chip chip-s">LG: S-</span>
+                                    <span class="tier-chip chip-s">1v1: S-</span>
+                                    <span class="tier-chip chip-a">RLG: A+</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- #7 Euphoria -->
+                        <tr>
+                            <td class="rank-num rank-top3">7</td>
+                            <td>
+                                <div class="player-cell">
+                                    <div class="player-avatar"></div>
+                                    <div class="player-info">
+                                        <h3>Euphoria</h3>
+                                        <p>Combat Ace</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tier-multi">
+                                    <span class="tier-chip chip-s">LG: S</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- #8 Milo -->
+                        <tr>
+                            <td class="rank-num rank-top3">8</td>
+                            <td>
+                                <div class="player-cell">
+                                    <div class="player-avatar"></div>
+                                    <div class="player-info">
+                                        <h3>Milo</h3>
+                                        <p>Combat Ace</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tier-multi">
+                                    <span class="tier-chip chip-s">LG: S</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- #9 Yin -->
+                        <tr>
+                            <td class="rank-num">9</td>
+                            <td>
+                                <div class="player-cell">
+                                    <div class="player-avatar"></div>
+                                    <div class="player-info">
+                                        <h3>Yin</h3>
+                                        <p>Veteran</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tier-multi">
+                                    <span class="tier-chip chip-s">LG: S-</span>
+                                    <span class="tier-chip chip-s">PVP: S-</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- #10 Woo -->
+                        <tr>
+                            <td class="rank-num">10</td>
+                            <td>
+                                <div class="player-cell">
+                                    <div class="player-avatar"></div>
+                                    <div class="player-info">
+                                        <h3>Woo</h3>
+                                        <p>Veteran</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tier-multi">
+                                    <span class="tier-chip chip-s">LG: S-</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- SIDE PANEL -->
+            <div class="side-panel">
+                <div class="stats-card">
+                    <p class="section-label">Quick Stats</p>
+                    <div class="stat-row">
+                        <span class="stat-label">Total Ranked Players</span>
+                        <span class="stat-value">10</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Last Updated</span>
+                        <span class="stat-value">2025</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Active Season</span>
+                        <span class="stat-value">S1</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Highest Achieved</span>
+                        <span class="stat-value highlight">S+</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Gamemodes Tracked</span>
+                        <span class="stat-value">5</span>
+                    </div>
+                </div>
+
+                <div class="stats-card">
+                    <p class="section-label">Gamemodes — click to learn more</p>
+                    <div class="modes-grid">
+                        <div class="mode-badge mode-lategame" data-mode="lategame">Lategame</div>
+                        <div class="mode-badge mode-rawpvp" data-mode="rawpvp">Raw PVP</div>
+                        <div class="mode-badge mode-1v1" data-mode="1v1">1v1</div>
+                        <div class="mode-badge mode-ranked" data-mode="ranked">Ranked LG</div>
+                        <div class="mode-badge mode-earlygame" data-mode="earlygame">Earlygame</div>
+                    </div>
+                </div>
+
+                <div class="stats-card" style="padding:22px 26px;">
+                    <p class="section-label">Join the Community</p>
+                    <a class="discord-btn" href="https://discord.gg/ZGSpmvyaZg" target="_blank" rel="noopener" style="width:100%; justify-content:center; margin-top:4px;">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.033.053a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                        </svg>
+                        Join Discord
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- TIERS -->
+        <div class="section-divider"><span>Ranking System</span></div>
+
+        <div class="ranking-card">
+            <p class="section-label" style="margin-bottom:18px;">Ranking Tiers — click a tier to learn more</p>
+            <div class="tiers-grid">
+                <div class="tier-badge tier-f" data-tier="F-">F-</div>
+                <div class="tier-badge tier-f" data-tier="F">F</div>
+                <div class="tier-badge tier-f" data-tier="F+">F+</div>
+                <div class="tier-badge tier-d" data-tier="D-">D-</div>
+                <div class="tier-badge tier-d" data-tier="D">D</div>
+                <div class="tier-badge tier-d" data-tier="D+">D+</div>
+                <div class="tier-badge tier-c" data-tier="C-">C-</div>
+                <div class="tier-badge tier-c" data-tier="C">C</div>
+                <div class="tier-badge tier-c" data-tier="C+">C+</div>
+                <div class="tier-badge tier-b" data-tier="B-">B-</div>
+                <div class="tier-badge tier-b" data-tier="B">B</div>
+                <div class="tier-badge tier-b" data-tier="B+">B+</div>
+                <div class="tier-badge tier-a" data-tier="A-">A-</div>
+                <div class="tier-badge tier-a" data-tier="A">A</div>
+                <div class="tier-badge tier-a" data-tier="A+">A+</div>
+                <div class="tier-badge tier-s" data-tier="S-">S-</div>
+                <div class="tier-badge tier-s" data-tier="S">S</div>
+                <div class="tier-badge tier-s" data-tier="S+">S+</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="tier-popup" id="tierPopup">
+        <div class="pop-tier" id="popTier"></div>
+        <div class="pop-title" id="popTitle"></div>
+        <div class="pop-desc" id="popDesc"></div>
+    </div>
+
+    <script>
+        const tierData = {
+            "F-": { title: "Rock Bottom", color: "#f87171", colorClass: "active-f",
+                desc: "The absolute floor. No game sense, no mechanics. A fresh account or someone who has never engaged with the game seriously." },
+            "F":  { title: "Beginner", color: "#f87171", colorClass: "active-f",
+                desc: "Struggles with basic combat, bed defense, and resource management. Loses most encounters regardless of gear." },
+            "F+": { title: "Starter", color: "#f87171", colorClass: "active-f",
+                desc: "Beginning to understand the game loop but execution is still very unreliable. Improvement is visible but slow." },
+            "D-": { title: "Developing", color: "#c2662d", colorClass: "active-d",
+                desc: "Knows the fundamentals but applies them inconsistently. Loses to most players above this range with regularity." },
+            "D":  { title: "Below Average", color: "#c2662d", colorClass: "active-d",
+                desc: "Familiar with core mechanics. Can occasionally win fights but lacks the reads and reactions of a solid player." },
+            "D+": { title: "Slightly Below Average", color: "#c2662d", colorClass: "active-d",
+                desc: "Approaching the average skill level. Competitive in casual lobbies but still makes avoidable mistakes under pressure." },
+            "C-": { title: "Low Average", color: "#4ade80", colorClass: "active-c",
+                desc: "True average player. Holds their own in most public lobbies. Neither a pushover nor a serious threat to skilled opponents." },
+            "C":  { title: "Average", color: "#4ade80", colorClass: "active-c",
+                desc: "Solid all-around player at the average benchmark. Decent mechanics, reasonable game sense, and consistent enough to be competitive." },
+            "C+": { title: "Above Average", color: "#4ade80", colorClass: "active-c",
+                desc: "Clearly above the average player. Starting to develop reads on opponents and can punish mistakes reliably." },
+            "B-": { title: "Advanced", color: "#a78bfa", colorClass: "active-b",
+                desc: "Advanced mechanics and solid decision-making. Wins most casual encounters and is starting to compete in more serious settings." },
+            "B":  { title: "Expert", color: "#a78bfa", colorClass: "active-b",
+                desc: "Expert-level play with strong adaptability. Can read opponents effectively and maintain pressure across multiple gamestates." },
+            "B+": { title: "Peak Standard", color: "#a78bfa", colorClass: "active-b",
+                desc: "The ceiling of what a standard tier test can measure. Elite performance with refined mechanics." },
+            "A-": { title: "Elite", color: "#fb923c", colorClass: "active-a",
+                desc: "Breaks past the standard test ceiling. Exceptional mechanical skill backed by deep game knowledge and consistent elite performance." },
+            "A":  { title: "High Elite", color: "#fb923c", colorClass: "active-a",
+                desc: "Near the pinnacle of competitive play. Dominates most opponents and performs at a high level across all gamemodes." },
+            "A+": { title: "Near World Class", color: "#fb923c", colorClass: "active-a",
+                desc: "Among the very best in their region. Mechanical precision and game sense that only a handful of players worldwide can match." },
+            "S-": { title: "Master", color: "#fde047", colorClass: "active-s",
+                desc: "Reserved for the top 100 players globally in their respective gamemode. Achieving this tier is an extraordinary accomplishment." },
+            "S":  { title: "Archmaster", color: "#fde047", colorClass: "active-s",
+                desc: "Top 50 in the world. A level of mastery that very few players ever reach. Considered among the absolute best." },
+            "S+": { title: "Grandmaster", color: "#fde047", colorClass: "active-s",
+                desc: "The highest tier in existence. Reserved exclusively for the top 5 players in the world at their gamemode." }
+        };
+
+        const modeData = {
+            "lategame":  { title: "Lategame", color: "#fbbf24", activeClass: "active-lategame",
+                desc: "The most popular gamemode in Bedwars. Matches progress into the late stages where powerful items and weapons dominate. Requires strong game sense, smart resource management, and good decision making to outplay opponents in high-stakes situations." },
+            "rawpvp":    { title: "Raw PVP", color: "#f87171", activeClass: "active-rawpvp",
+                desc: "The simplest gamemode. Strip away the strategy — it's just you and a sword. Pure mechanical skill decides every fight. No complex itemization or late-game decisions, just clean sword combat from start to finish." },
+            "1v1":       { title: "1v1", color: "#4ade80", activeClass: "active-1v1",
+                desc: "The most mentally demanding gamemode. Every decision is amplified in a direct one-on-one setting. Flawless decision making, precise reads on your opponent, and zero margin for error are required to compete at a high level." },
+            "ranked":    { title: "Ranked Lategame", color: "#fde047", activeClass: "active-ranked",
+                desc: "Arguably the hardest gamemode to learn and master. Built on the foundations of Lategame but with a significantly higher skill ceiling. Demands elite game sense, disciplined decision making, and deep knowledge of itemization and matchup dynamics." },
+            "earlygame": { title: "Earlygame", color: "#7dd3fc", activeClass: "active-earlygame",
+                desc: "A straightforward gamemode played with starter loot. The limited item pool keeps things simple, but early aggression and efficient resource control still separate good players from great ones." }
+        };
+
+        const popup = document.getElementById('tierPopup');
+        const overlay = document.getElementById('overlay');
+        const popTier = document.getElementById('popTier');
+        const popTitle = document.getElementById('popTitle');
+        const popDesc = document.getElementById('popDesc');
+        let activeBadge = null;
+        let activeMode = null;
+
+        function positionPopup(el) {
+            const rect = el.getBoundingClientRect();
+            const popW = 330, popH = 200;
+            let left = rect.left + rect.width / 2 - popW / 2;
+            let top = rect.top - popH - 14 + window.scrollY;
+            if (left < 10) left = 10;
+            if (left + popW > window.innerWidth - 10) left = window.innerWidth - popW - 10;
+            if (top - window.scrollY < 10) top = rect.bottom + 14 + window.scrollY;
+            popup.style.left = left + 'px';
+            popup.style.top = top + 'px';
+        }
+
+        function closePopup() {
+            popup.classList.remove('visible');
+            overlay.classList.remove('visible');
+            if (activeBadge) {
+                activeBadge.classList.remove('active-f','active-d','active-c','active-b','active-a','active-s');
+                activeBadge = null;
+            }
+            if (activeMode) {
+                activeMode.classList.remove('active-lategame','active-rawpvp','active-1v1','active-ranked','active-earlygame');
+                activeMode = null;
+            }
+        }
+
+        document.querySelectorAll('.tier-badge').forEach(badge => {
+            badge.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const tier = badge.dataset.tier;
+                const data = tierData[tier];
+                if (activeMode) { activeMode.classList.remove('active-lategame','active-rawpvp','active-1v1','active-ranked','active-earlygame'); activeMode = null; }
+                if (activeBadge) activeBadge.classList.remove('active-f','active-d','active-c','active-b','active-a','active-s');
+                if (activeBadge === badge && popup.classList.contains('visible')) { closePopup(); return; }
+                activeBadge = badge;
+                badge.classList.add(data.colorClass);
+                popTier.textContent = tier;
+                popTier.style.color = data.color;
+                popTitle.textContent = data.title;
+                popTitle.style.color = data.color;
+                popDesc.textContent = data.desc;
+                positionPopup(badge);
+                popup.classList.add('visible');
+                overlay.classList.add('visible');
+            });
+        });
+
+        document.querySelectorAll('.mode-badge').forEach(badge => {
+            badge.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const mode = badge.dataset.mode;
+                const data = modeData[mode];
+                if (activeBadge) { activeBadge.classList.remove('active-f','active-d','active-c','active-b','active-a','active-s'); activeBadge = null; }
+                if (activeMode) activeMode.classList.remove('active-lategame','active-rawpvp','active-1v1','active-ranked','active-earlygame');
+                if (activeMode === badge && popup.classList.contains('visible')) { closePopup(); return; }
+                activeMode = badge;
+                badge.classList.add(data.activeClass);
+                popTier.textContent = data.title;
+                popTier.style.color = data.color;
+                popTitle.textContent = "Gamemode";
+                popTitle.style.color = data.color;
+                popDesc.textContent = data.desc;
+                positionPopup(badge);
+                popup.classList.add('visible');
+                overlay.classList.add('visible');
+            });
+        });
+
+        overlay.addEventListener('click', closePopup);
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closePopup(); });
+    </script>
+</body>
+</html>
