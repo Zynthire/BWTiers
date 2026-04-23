@@ -1,0 +1,2 @@
+# BWTiers
+Tierlist for bedwars
